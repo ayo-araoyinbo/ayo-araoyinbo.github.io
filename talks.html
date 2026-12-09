@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selected talks · Ayòkunle Araoyinbo</title>
+<meta name="description" content="Selected talks and presentations by Ayòkunle Araoyinbo on RNA-binding proteins and zygotic development in fission yeast.">
+<meta name="keywords" content="Ayokunle Araoyinbo, Ayo Araoyinbo, Ayòkunle Araoyinbo, RNA biology, RNA-binding protein, cell fate, fission yeast, S. pombe, Mei2, meiosis, microscopy, genetics, UNIL, Lausanne, postdoc">
+<meta name="author" content="Ayòkunle Araoyinbo">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="af28b3e259056b3d">
+<link rel="canonical" href="https://ayo-araoyinbo.github.io/talks.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayo-araoyinbo.github.io/talks.html">
+<meta property="og:title" content="Selected talks · Ayòkunle Araoyinbo">
+<meta property="og:description" content="PhD researcher at UNIL studying how RNA-binding proteins govern cell fate using fission yeast as a model organism.">
+<meta property="og:site_name" content="Ayòkunle Araoyinbo">
+
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@araoyinbo_ayo">
+<meta name="twitter:title" content="Selected talks · Ayòkunle Araoyinbo">
+<meta name="twitter:description" content="PhD researcher at UNIL studying how RNA-binding proteins govern cell fate using fission yeast as a model organism.">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4M90SDDZ3S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4M90SDDZ3S');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --terracotta: #C4714A;
+    --terracotta-light: #D4896A;
+    --forest: #3A5A40;
+    --forest-light: #4E7A57;
+    --ink: #1C1812;
+    --ink-mid: #3D3628;
+    --ink-light: #7A6E60;
+    --sand: #E8DDD0;
+    --gold: #B8963A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.4rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(250,247,242,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--sand);
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    animation: fadeIn 1.4s 0.2s forwards;
+  }
+  .hero-bg-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: grayscale(100%) contrast(1.05) brightness(0.92);
+  }
+  .hero-bg-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom,
+        rgba(250,247,242,0.72) 0%,
+        rgba(250,247,242,0.18) 35%,
+        rgba(250,247,242,0.18) 65%,
+        rgba(250,247,242,0.82) 100%);
+  }
+  .hero-left {
+    position: relative;
+    z-index: 2;
+    padding: 7rem 6rem 2rem;
+  }
+  .hero-bottom {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 6rem 4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.8rem, 7vw, 7rem);
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--terracotta-light);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    line-height: 1.6;
+    max-width: 42ch;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+    background: rgba(250,247,242,0.82);
+    backdrop-filter: blur(4px);
+    padding: 0.6rem 1rem;
+    border-left: 3px solid var(--terracotta);
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .hero-pub-highlight {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.6rem;
+    padding: 1rem 1.4rem;
+    background: rgba(250,247,242,0.72);
+    backdrop-filter: blur(8px);
+    border-left: 3px solid var(--terracotta);
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.3s forwards;
+  }
+  .hero-pub-new {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--terracotta);
+    padding: 0.25rem 0.5rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hero-pub-text { flex: 1; min-width: 0; }
+  .hero-pub-title {
+    font-size: 0.78rem;
+    color: var(--ink);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.2rem;
+  }
+  .hero-pub-journal {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--terracotta);
+    font-style: italic;
+  }
+  .hero-pub-arrow {
+    font-size: 1rem;
+    color: var(--terracotta);
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .hero-pub-arrow:hover { transform: translateX(4px); }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+  .btn-secondary {
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    background: rgba(250,247,242,0.82);
+    backdrop-filter: blur(4px);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    border-radius: 2px;
+  }
+  .btn-secondary:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .scroll-hint-line {
+    width: 40px;
+    height: 1px;
+    background: var(--ink-light);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-hint-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--terracotta);
+    transform: translateX(-100%);
+    animation: slideRight 2s 1.5s ease-in-out infinite;
+  }
+  .scroll-hint span {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 7rem 6rem; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta-light); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .stat-box {
+    padding: 1.5rem;
+    background: var(--warm-white);
+    border-left: 3px solid var(--terracotta);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--terracotta);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ink-mid);
+    margin-bottom: 1.4rem;
+  }
+  .about-text p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .skill-tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--sand);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-mid);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--warm-white); }
+  .pub-list { display: flex; flex-direction: column; gap: 1px; }
+  .pub-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.2rem 0;
+    border-bottom: 1px solid var(--sand);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .pub-item:hover { background: rgba(196,113,74,0.04); }
+  .pub-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--sand);
+    width: 60px;
+    text-align: right;
+    padding-top: 0.15rem;
+  }
+  .pub-body { flex: 1; }
+  .pub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  .pub-authors {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    margin-bottom: 0.4rem;
+  }
+  .pub-journal {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: var(--terracotta);
+    font-style: italic;
+  }
+  .pub-arrow {
+    font-size: 1.2rem;
+    color: var(--sand);
+    transition: color 0.2s, transform 0.2s;
+    padding-top: 0.2rem;
+  }
+  .pub-item:hover .pub-arrow { color: var(--terracotta); transform: translateX(4px); }
+  .research-interests {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .interest-card {
+    padding: 2rem;
+    background: var(--cream);
+    border-top: 3px solid var(--forest);
+    transition: transform 0.25s;
+  }
+  .interest-card:hover { transform: translateY(-4px); }
+  .interest-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .interest-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .interest-desc {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-light);
+  }
+
+  /* ── PHOTOGRAPHY ── */
+  #photography { background: var(--ink); }
+  #photography .section-label { color: var(--terracotta-light); }
+  #photography .section-title { color: var(--cream); }
+  .photo-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.7;
+    max-width: 55ch;
+    margin-bottom: 3.5rem;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 12px;
+  }
+  .photo-cell {
+    background: var(--ink-mid);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .photo-cell:first-child {
+    grid-row: 1 / 3;
+  }
+  .photo-cell-inner {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2A2620 0%, #3D3628 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .photo-cell-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+  .photo-cell:hover .photo-cell-inner img { transform: scale(1.04); }
+  .photo-cell-label {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    pointer-events: none;
+  }
+  .photo-placeholder-sm {
+    opacity: 0.25;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* ── CV ── */
+  #cv { background: var(--cream); }
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+  }
+  .cv-column-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 1.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--forest);
+  }
+  .cv-entry { margin-bottom: 2rem; }
+  .cv-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.3rem;
+  }
+  .cv-entry-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .cv-entry-date {
+    font-size: 0.72rem;
+    color: var(--terracotta);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .cv-entry-place {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    margin-bottom: 0.4rem;
+  }
+  .cv-entry-desc {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--ink-mid);
+  }
+  .cv-download {
+    margin-top: 4rem;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 4rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+  }
+  .footer-name span { color: var(--terracotta-light); font-style: italic; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--terracotta-light); }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: rotate(45deg) scale(1); }
+    50% { opacity: 0.6; transform: rotate(45deg) scale(1.1); }
+  }
+  @keyframes slideRight {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 2rem; }
+    .hero-bottom { padding: 2rem 2rem 4rem; flex-direction: column; align-items: flex-start; gap: 2rem; }
+    section { padding: 5rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .research-interests { grid-template-columns: 1fr 1fr; }
+    .photo-grid { grid-template-columns: 1fr 1fr; }
+    .photo-cell:first-child { grid-column: 1 / 3; grid-row: auto; min-height: 300px; }
+    .cv-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 2rem; text-align: center; }
+    .scroll-hint { left: 2rem; }
+  }
+  /* ── PRESS CARD ── */
+  .news-press { margin-bottom: 3rem; }
+  .press-card {
+    display: block;
+    text-decoration: none;
+    padding: 2.2rem 2.5rem;
+    background: var(--warm-white);
+    border-left: 4px solid var(--terracotta);
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 2px 20px rgba(28,24,18,0.06);
+  }
+  .press-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(28,24,18,0.1); }
+  .press-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .press-source {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .press-date {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+  }
+  .press-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+  }
+  .press-card-excerpt {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--ink-light);
+    margin-bottom: 1.2rem;
+    max-width: 80ch;
+  }
+  .press-card-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  /* ── IN THE NEWS ── */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .feed-header {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--forest);
+  }
+  .activity-feed { display: flex; flex-direction: column; }
+  .feed-item {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 1.2rem;
+    padding-bottom: 1.8rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid var(--sand);
+    position: relative;
+  }
+  .feed-item:last-child { border-bottom: none; }
+  .feed-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+  .feed-dot--muted { background: var(--sand); }
+  .feed-date {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.35rem;
+  }
+  .feed-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-mid);
+  }
+  .twitter-panel { }
+  .media-panel { }
+  .media-video-wrap {
+    width: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--sand);
+  }
+  .media-video-wrap video {
+    width: 100%;
+    display: block;
+    max-height: 360px;
+    object-fit: contain;
+    background: var(--ink);
+  }
+  .media-video-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--sand);
+  }
+  .media-video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .media-video-journal {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  @media (max-width: 900px) {
+    .news-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  /* ── BLOG ── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .blog-card {
+    padding: 2.2rem;
+    background: var(--cream);
+    border-top: 3px solid var(--terracotta);
+    transition: transform 0.25s;
+    cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-4px); }
+  .blog-card--placeholder {
+    border-top-color: var(--sand);
+    background: var(--sand);
+    opacity: 0.5;
+  }
+  .blog-meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .blog-card--placeholder .blog-meta { color: var(--ink-light); }
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+  .blog-excerpt {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--ink-light);
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .contact-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 1.7;
+    color: var(--ink-mid);
+    margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    color: var(--ink-mid);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sand);
+  }
+  .contact-item:hover { color: var(--terracotta); }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .affil-box {
+    padding: 1.8rem;
+    background: var(--warm-white);
+    border-left: 3px solid var(--forest);
+  }
+  .affil-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 0.6rem;
+  }
+  .affil-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .affil-place {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+  }
+
+  @media (max-width: 900px) {
+    .blog-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-name">Ayòkunle Araoyinbo</a>
+  <ul class="nav-links">
+    <li><a href="index.html#news">In the News</a></li>
+    <li><a href="index.html#research">Research</a></li>
+    <li><a href="talks.html" aria-current="page" style="color:var(--terracotta);">Talks</a></li>
+    <li><a href="index.html#blog">Blog</a></li>
+    <li><a href="photography.html">Photography</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- TALKS -->
+<section id="talks" style="background:var(--cream);">
+  <div class="reveal">
+    <p class="section-label">Talks</p>
+    <h2 class="section-title">Selected<br><em>talks</em></h2>
+  </div>
+
+  <div class="pub-list reveal">
+    <div class="pub-item">
+      <div class="pub-year">2025</div>
+      <div class="pub-body">
+        <div class="pub-title">Fertilization triggers cytosolic functions and P-body recruitment of the RNA-binding protein Mei2 to drive fission yeast zygotic development</div>
+        <div class="pub-journal">Pombe2025, 12th International Fission Yeasts Meeting · Boston College, Boston, MA · August</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2025</div>
+      <div class="pub-body">
+        <div class="pub-title">Spatial organisation of zygotic signalling in fission yeast</div>
+        <div class="pub-journal">Harvard Medical School / Massachusetts General Hospital · Boston, MA · August</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2025</div>
+      <div class="pub-body">
+        <div class="pub-title">Spatial organisation of zygotic signalling in fission yeast</div>
+        <div class="pub-journal">Massachusetts Institute of Technology · Cambridge, MA · August</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2024</div>
+      <div class="pub-body">
+        <div class="pub-title">RNA Localization &amp; Local Translation Conference</div>
+        <div class="pub-journal">FASEB · Florida, USA · July</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2022</div>
+      <div class="pub-body">
+        <div class="pub-title">Annual Meeting of the Swiss Society for Microbiology</div>
+        <div class="pub-journal">Talk · August</div>
+      </div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-year">2022</div>
+      <div class="pub-body">
+        <div class="pub-title">Fungi &amp; Friends Meeting</div>
+        <div class="pub-journal">Talk · June</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-name"><span>Ayò</span>kunle</div>
+  <div class="footer-links">
+    <a href="#" id="footer-email-link">Email</a>
+    <a href="https://bsky.app/profile/ayoaraoyinbo.bsky.social" target="_blank">Bluesky</a>
+    <a href="https://x.com/araoyinbo_ayo" target="_blank">X</a>
+    <a href="https://www.linkedin.com/in/ay%C3%B3kunle-araoyinbo-93ab625b" target="_blank">LinkedIn</a>
+  </div>
+  <div class="footer-copy">© 2026</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('load', () => {
+    reveals.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); });
+  });
+  (function() {
+    const href = 'mailto:' + 'ayo.araoyinbo' + '@' + 'unil.ch' + ',' + 'ayo.araoyinbo' + '@' + 'gmail.com';
+    const el = document.getElementById('footer-email-link'); if (el) el.href = href;
+  })();
+</script>
+</body>
+</html>
